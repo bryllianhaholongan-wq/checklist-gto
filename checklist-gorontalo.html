@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist Toko Gorontalo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical field notebook, direct, Indonesian, made for thumbs on a phone
+   IDEA: a supermarket shelf-tag strip — each store is a price label you tick off; channels are shelf dividers
+   PICTURE: big progress number + one bar per store, then the tag cards themselves
+   COLOUR and TYPE: shelf-tag yellow, black ink, white ground, promo red accent; Archivo + Archivo Narrow
+   LAYOUT: one column up to 880px, channel tabs on the header edge, sticky filter row, cards stack */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#5c5c5c,#a8a8a8);
+--tag:light-dark(#ffd400,#e6bf00);--tagink:#111;--card:light-dark(#fff,#1c1c1c);--line:light-dark(#e3e3e3,#2e2e2e);
+--red:light-dark(#d7261e,#ff5a4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:880px;margin:0 auto}
+header.band{background:var(--tag);color:var(--tagink);padding-bottom:0}
+h1{font:800 clamp(32px,6vw,48px)/1.05 Archivo,sans-serif;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0;font-size:16px}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin:22px 0 26px}
+.big{font:700 clamp(64px,14vw,112px)/.9 "Archivo Narrow",sans-serif;letter-spacing:-.02em}
+.big small{font-size:.32em;display:block;letter-spacing:0;margin-top:6px}
+.bars{display:grid;gap:7px}
+.bars .none{font-size:15px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px;cursor:pointer;background:none;border:0;padding:0;color:inherit;text-align:left;font-family:inherit;min-height:0}
+.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .t{height:12px;background:rgba(0,0,0,.14);border-radius:2px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:#111;transition:width .35s}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tabs button{flex:none;border:1.5px solid #111;border-bottom:0;border-radius:8px 8px 0 0;background:rgba(255,255,255,.35);color:#111;font:700 18px "Archivo Narrow",sans-serif;padding:0 18px;min-height:48px}
+.tabs button small{font:600 13px Archivo,sans-serif;margin-left:6px;opacity:.75}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);border-color:#111}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sp{flex:1}
+.store{background:var(--card);border:1.5px solid var(--ink);border-radius:8px;margin:0 0 22px;overflow:hidden;scroll-margin-top:130px}
+.store>.hd{display:flex;gap:12px;align-items:center;padding:12px 16px;background:var(--tag);color:var(--tagink);border-bottom:1.5px solid var(--ink)}
+.store h2{font:700 24px/1.1 "Archivo Narrow",sans-serif;margin:0}
+.pill{font:700 13px Archivo,sans-serif;background:var(--red);color:#fff;border-radius:4px;padding:2px 8px;white-space:nowrap}
+.store .cnt{margin-left:auto;font:700 18px "Archivo Narrow",sans-serif;white-space:nowrap}
+.store.done>.hd{background:#111;color:#ffd400}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:44px minmax(0,1fr) 40px 40px 40px;align-items:start;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+li label{display:contents;cursor:pointer}
+li input{width:22px;height:22px;margin:11px;accent-color:#111;cursor:pointer}
+li .tx{padding:10px 4px 10px 0}
+li.ck .tx{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1.5px}
+li .del,li .edit{border:0;background:none;color:var(--mut);font-size:20px;padding:0;min-height:44px;opacity:.6}
+li .edit{font-size:18px}
+li .del:hover{opacity:1;color:var(--red)}li .edit:hover{opacity:1;color:var(--ink)}
+.mv{display:grid;grid-template-rows:22px 22px;align-self:center}
+.mv button,.smv button{border:0;background:none;color:var(--mut);font-size:13px;line-height:1;padding:0;min-height:0;border-radius:4px}
+.mv button:hover:not(:disabled){color:var(--ink);background:var(--line)}
+.mv button:disabled,.smv button:disabled{opacity:.2;cursor:default}
+.smv{display:flex;gap:2px}
+.smv button{width:36px;height:36px;color:var(--tagink);border:1.5px solid currentColor;font-size:14px}
+.store.done .smv button{color:#ffd400}
+li.editing{grid-template-columns:minmax(0,1fr);padding:8px 12px}
+.ef,.sf{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.ef input,.sf input,.add input,.addst input{flex:1 1 200px;font:16px Archivo,sans-serif;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.ef input,.sf input{border-color:var(--ink)}
+.sf input.lb{flex:0 1 120px}
+.cancel{border-color:var(--line)}
+.add{display:flex;gap:8px;padding:10px 12px;border-top:1px dashed var(--line)}
+.sft{display:flex;gap:4px;justify-content:flex-end;padding:0 8px 6px}
+.lnk{border:0;background:none;color:var(--mut);font-size:14px;padding:0 10px;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:var(--ink)}.lnk.warn{color:var(--red);font-weight:700}
+.empty{padding:14px 16px;color:var(--mut);font-size:15px}
+.blank{border:1.5px dashed var(--line);border-radius:8px;padding:28px 20px;margin:0 0 22px;text-align:center}
+.blank h3{font:700 24px "Archivo Narrow",sans-serif;margin:0 0 4px}
+.blank p{margin:0;color:var(--mut)}
+.addst{border:1.5px solid var(--ink);border-radius:8px;padding:14px;margin:0 0 22px}
+.addst h3{font:700 20px "Archivo Narrow",sans-serif;margin:0 0 10px}
+.addst form{display:flex;flex-wrap:wrap;gap:8px}
+.addst input.lb{flex:0 1 160px}
+.hide-done li.ck{display:none}
+footer{color:var(--mut);font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#ffd400;padding:10px 16px;border-radius:6px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:600px){.hero{grid-template-columns:1fr;gap:14px}.bar{grid-template-columns:6.2em minmax(0,1fr) 3em}.store h2{font-size:21px}.tabs button{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Checklist kunjungan toko Gorontalo</h1>
+  <p class="sub" id="sub">Follow-up dari kunjungan 6 Desember 2026</p>
+  <div class="hero">
+    <div class="big" id="pct">0%<small id="tot">0 dari 0 selesai</small></div>
+    <div class="bars" id="bars"></div>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</div></header>
+
+<div class="tools"><div class="wrap">
+  <button id="fAll" aria-pressed="true">Semua</button>
+  <button id="fOpen" aria-pressed="false">Belum selesai</button>
+  <span class="sp"></span>
+  <button id="copy">Copy ke WA</button>
+  <button id="reset">Reset</button>
+</div></div>
+
+<main class="band"><div class="wrap" id="list" role="tabpanel"></div>
+<footer class="wrap"><p>Centang dan perubahan tersimpan di browser ini saja. Pakai ▲▼ untuk pindah urutan poin atau toko, ✎ untuk edit poin, × untuk hapus.</p></footer></main>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const KEY='gtlo-checklist-v2',OLD='gtlo-checklist-v1';
+const TABS=[{id:'mt',hash:'mt',name:'MT',full:'Modern Trade'},{id:'gt',hash:'gt',name:'GT',full:'General Trade'},{id:'op',hash:'operator',name:'Operator',full:'Operator'}];
+const MT=[
+ {id:'muraa',name:'Muraa',due:'H:3',items:[
+  'Listing lokal 50k per toko','Buyer dan listing sama','Cek retur, cek assortment go',
+  'Rafaksi: cek tiap dibuat oleh MDS','Minta data penjualan ke Bu Mei',
+  'Benerin: satu item ada berapa SKU trial per toko','Bu Mei → buyer',
+  'Yayu setiap Senin ke sini','Reward kasir']},
+ {id:'mura2',name:'Mura 2',due:'H:3',items:[
+  'Assortment belum bener — benerin','Mura punya stok buffer per pcs (rencengan)']},
+ {id:'gelael',name:'Gelael',due:'H1',items:[
+  'MDS majang Senin, barang datang Rabu','Buat sistem biar barang masuk langsung dipajang MDS',
+  'Diskon on PO','Info ke Lisa: Gelael udah ada Fukumi','Make sure ke buyer harga Porang 238 kemahalan']},
+ {id:'makro',name:'Makro',due:'',items:[
+  'Listing 50 ke Kalika','Buat rafaksi / diskon on PO','MDS jangan ambil barang di sini (NS 13.500)',
+  'Zee gede banget karena SPG','Perbanyak stok']},
+ {id:'karsa',name:'Karsa Utama',due:'',items:['Kenalan sama buyer','Perbanyak pajangan lagi']},
+ {id:'hyper',name:'Hypermart',due:'',items:[
+  'Ketemu buyer','Atur jadwal MDS ke toko, dan ketemu orang toko',
+  'Atur orderan: barang mati','Atur orderan: lengkapi lagi barang yang belum lengkap']},
+ {id:'igr',name:'Indogrosir',due:'',items:[
+  'Masalah harga','Melon, guava, blewah ga repeat','Follow up barang kurang: Swiss dll',
+  'Bahas masalah Hilo School. Zee ada tapi cuma RCG','Masalah storage IGR',
+  'Kembangkan foodcourt Indogrosir: penetrasi dan branding taplak']}
+];
+const GT=[
+ {id:'intimart',name:'Inti Mart',due:'',items:['Fokus DS pilih assortment','Buat POP Hilo','Gedein Matcha']},
+ {id:'unaasli',name:'Tk Una Asli',due:'',items:['Melli atur pajangan aso','Assortment Hilo kurang','Sales atur pajangan','Arahin sales baru BCP']},
+ {id:'inayah',name:'Tk Inayah',due:'',items:['Assortment','Anggur mangga kurang di Limboto (SHI)','Cek item performance anggur mangga',
+  'Hilo harusnya naik, SHI ga naik sendiri','GT Sehat Indah kurang → pengembangan masif SHI']},
+ {id:'sistem',name:'Sistem',due:'',items:['Buat bisa cek item di toko selected']},
+ {id:'sinarsurya',name:'Sinar Surya',due:'',items:['Hilo BCP kurang']},
+ {id:'hymart',name:'Hymart',due:'',items:['Evo bisa masuk','Lihat item 2025, ada yang bisa repeat atau bagaimana']},
+ {id:'yunmart',name:'Yun Mart',due:'',items:['Pindahin pajangan NS Hilo ke pajangan Jas Jus']},
+ {id:'gadjah',name:'Toko Gadjah',due:'',items:['MDS suruh masuk Abdul','Milky mango dan matcha ga ada']}
+];
+const OP=[
+ {id:'smk1',name:'Kantin SMK 1 Limboto',due:'',items:['Cek AppSheet Aping 3 bulan terakhir','Cari pengganti MDS',
+  'Lihat toko stock tiap kecamatan','Cari tahu Aping ada hutang di toko atau enggak']}
+];
+const SEED={mt:MT,gt:GT,op:OP};
+const fresh=id=>(SEED[id]||[]).map(s=>({...s,items:s.items.map((t,i)=>({id:s.id+i,t,ck:false}))}));
+let S;
+const load=()=>{
+ try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+ if(!S||!S.tabs){
+  let old=null;try{old=JSON.parse(localStorage.getItem(OLD))}catch(e){}
+  S={tab:'mt',tabs:{mt:{stores:old&&old.stores?old.stores:fresh('mt')},gt:{stores:[]},op:{stores:[]}}};
+ }
+ for(const t of TABS)if(!S.tabs[t.id])S.tabs[t.id]={stores:[]};
+ S.seeded=S.seeded||{mt:1};
+ if(!S.seeded.gt){const have=new Set(S.tabs.gt.stores.map(s=>s.name.toLowerCase()));
+  S.tabs.gt.stores.push(...fresh('gt').filter(s=>!have.has(s.name.toLowerCase())));S.seeded.gt=1;save()}
+ if(!S.seeded.smkop){const isSmk=s=>s.id==='smk1'||s.name.toLowerCase()==='kantin smk 1 limboto';
+  const g=S.tabs.gt.stores,i=g.findIndex(isSmk),op=S.tabs.op.stores;
+  if(!op.some(isSmk))op.push(...(i>=0?g.splice(i,1):fresh('op').filter(isSmk)));else if(i>=0)g.splice(i,1);
+  S.seeded.smkop=1;save()}
+ if(!S.seeded.igr){const ms=S.tabs.mt.stores;if(!ms.some(s=>s.name.toLowerCase()==='indogrosir'))ms.push(...fresh('mt').filter(s=>s.id==='igr'));S.seeded.igr=1;save()}
+};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let hideDone=false,uid=Date.now(),editing=null,stEdit=null,delArm=null,delT;
+const tab=()=>TABS.find(t=>t.id===S.tab)||TABS[0];
+const stores=()=>S.tabs[tab().id].stores;
+const store=id=>stores().find(s=>s.id===id);
+const cnt=list=>list.reduce((a,s)=>[a[0]+s.items.filter(i=>i.ck).length,a[1]+s.items.length],[0,0]);
+
+const card=(s,si,ss)=>{
+ const d=s.items.filter(i=>i.ck).length,n=s.items.length,fin=n&&d===n;
+ const hd=stEdit===s.id
+  ?`<div class="hd"><form class="sf" data-sf="${s.id}"><input class="nm" value="${esc(s.name)}" aria-label="Nama toko"><input class="lb" value="${esc(s.due||'')}" placeholder="Label, mis. H:3" aria-label="Label"><button>Simpan</button><button type="button" class="cancel">Batal</button></form></div>`
+  :`<div class="hd"><h2>${esc(s.name)}</h2>${s.due?`<span class="pill">${esc(s.due)}</span>`:''}<span class="cnt">${d}/${n}</span><span class="smv"><button data-smv="-1" data-s="${s.id}" aria-label="Pindah toko ke atas" title="Pindah toko ke atas" ${si===0?'disabled':''}>▲</button><button data-smv="1" data-s="${s.id}" aria-label="Pindah toko ke bawah" title="Pindah toko ke bawah" ${si===ss.length-1?'disabled':''}>▼</button></span></div>`;
+ const items=s.items.map((i,ii)=>i.id===editing
+  ?`<li class="editing"><form class="ef" data-s="${s.id}" data-e="${esc(i.id)}"><input value="${esc(i.t)}" aria-label="Edit poin"><button>Simpan</button><button type="button" class="cancel">Batal</button></form></li>`
+  :`<li class="${i.ck?'ck':''}"><label><input type="checkbox" data-s="${s.id}" data-i="${esc(i.id)}" ${i.ck?'checked':''}><span class="tx">${esc(i.t)}</span></label><span class="mv"><button data-mv="-1" data-s="${s.id}" data-m="${esc(i.id)}" aria-label="Pindah ke atas" title="Pindah ke atas" ${ii===0?'disabled':''}>▲</button><button data-mv="1" data-s="${s.id}" data-m="${esc(i.id)}" aria-label="Pindah ke bawah" title="Pindah ke bawah" ${ii===n-1?'disabled':''}>▼</button></span><button class="edit" title="Edit" aria-label="Edit poin" data-s="${s.id}" data-ed="${esc(i.id)}">✎</button><button class="del" title="Hapus" aria-label="Hapus poin" data-s="${s.id}" data-d="${esc(i.id)}">×</button></li>`).join('');
+ return `<section class="store${fin?' done':''}" id="st-${s.id}">${hd}
+  <ul>${items}</ul>
+  ${!n?'<div class="empty">Checklist menyusul. Tambah poin di bawah.</div>':hideDone&&d===n?'<div class="empty">Semua beres di toko ini.</div>':''}
+  <form class="add" data-s="${s.id}"><input placeholder="Tambah poin untuk ${esc(s.name)}" aria-label="Tambah poin ${esc(s.name)}"><button>Tambah</button></form>
+  <div class="sft"><button class="lnk" data-sed="${s.id}">Ubah nama toko</button><button class="lnk${delArm===s.id?' warn':''}" data-sdel="${s.id}">${delArm===s.id?'Yakin hapus? Klik lagi':'Hapus toko'}</button></div>
+ </section>`;
+};
+
+const render=()=>{
+ const T=tab(),ss=stores();
+ $('tabs').innerHTML=TABS.map(t=>{const [d,n]=cnt(S.tabs[t.id].stores);
+  return `<button role="tab" aria-selected="${t.id===T.id}" data-tab="${t.id}">${t.name}<small>${S.tabs[t.id].stores.length?d+'/'+n:'baru'}</small></button>`}).join('');
+ $('sub').textContent=`${T.full} · ${ss.length} toko · follow-up kunjungan 6 Desember 2026`;
+ $('list').className=hideDone?'hide-done':'';
+ $('list').innerHTML=(ss.length?ss.map((s,si)=>card(s,si,ss)).join('')
+   :`<div class="blank"><h3>Toko ${esc(T.name)} menyusul</h3><p>Tambahkan nama toko di bawah begitu sudah ada.</p></div>`)
+  +`<div class="addst"><h3>Tambah toko ${esc(T.name)}</h3><form id="addStore"><input class="nm" placeholder="Nama toko" aria-label="Nama toko baru"><input class="lb" placeholder="Label (opsional), mis. H:3" aria-label="Label toko baru"><button>Tambah toko</button></form></div>`;
+ const [done,all]=cnt(ss),p=all?Math.round(done/all*100):0;
+ $('pct').firstChild.nodeValue=p+'%';
+ $('tot').textContent=`${done} dari ${all} selesai`;
+ $('bars').innerHTML=ss.length?ss.map(s=>{const d=s.items.filter(i=>i.ck).length,n=s.items.length;
+  return `<button class="bar" data-go="${s.id}"><span>${esc(s.name)}</span><span class="t"><i style="width:${n?d/n*100:0}%"></i></span><span class="n">${d}/${n}</span></button>`}).join('')
+  :'<div class="none">Belum ada toko di tab ini.</div>';
+};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)};
+const swap=(a,i,d)=>{const j=i+d;if(i<0||j<0||j>=a.length)return false;[a[i],a[j]]=[a[j],a[i]];return true};
+const go=(id,push)=>{const t=TABS.find(x=>x.id===id);if(!t)return;S.tab=id;editing=stEdit=delArm=null;save();render();
+ if(push){try{history.replaceState(null,'','#'+t.hash)}catch(e){location.hash=t.hash}}};
+const fromHash=()=>{const h=location.hash.slice(1);const t=TABS.find(x=>x.hash===h);if(t&&t.id!==S.tab)go(t.id)};
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab,true)});
+$('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+ const i=TABS.findIndex(t=>t.id===S.tab),n=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];go(n.id,true);
+ document.querySelector(`[data-tab="${n.id}"]`).focus()});
+window.addEventListener('hashchange',fromHash);
+
+$('list').addEventListener('change',e=>{const c=e.target;if(!c.dataset.i)return;
+ const it=store(c.dataset.s).items.find(i=>i.id===c.dataset.i);it.ck=c.checked;save();render()});
+$('list').addEventListener('click',e=>{
+ const mv=e.target.closest('[data-mv]');if(mv){const s=store(mv.dataset.s),d=+mv.dataset.mv;
+  if(swap(s.items,s.items.findIndex(i=>i.id===mv.dataset.m),d)){save();render();
+   const nb=document.querySelector(`[data-mv="${d}"][data-m="${mv.dataset.m}"]`);if(nb)(nb.disabled?nb.parentNode.querySelector(':not(:disabled)'):nb)?.focus()}return}
+ const sm=e.target.closest('[data-smv]');if(sm){const d=+sm.dataset.smv,ss=stores();
+  if(swap(ss,ss.findIndex(s=>s.id===sm.dataset.s),d)){save();render();
+   const el=$('st-'+sm.dataset.s);el.scrollIntoView({block:'nearest'});const nb=el.querySelector(`[data-smv="${d}"]`);(nb.disabled?el.querySelector('[data-smv]:not(:disabled)'):nb).focus()}return}
+ const ed=e.target.closest('.edit');if(ed){editing=ed.dataset.ed;stEdit=null;render();const i=document.querySelector('.ef input');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}return}
+ if(e.target.closest('.cancel')){editing=stEdit=null;render();return}
+ const se=e.target.closest('[data-sed]');if(se){stEdit=se.dataset.sed;editing=null;render();document.querySelector('.sf .nm')?.focus();return}
+ const sd=e.target.closest('[data-sdel]');if(sd){const id=sd.dataset.sdel;clearTimeout(delT);
+  if(delArm===id){const s=store(id);S.tabs[tab().id].stores=stores().filter(x=>x!==s);delArm=null;save();render();toast(`${s.name} dihapus`)}
+  else{delArm=id;render();delT=setTimeout(()=>{delArm=null;render()},3500)}return}
+ const b=e.target.closest('.del');if(!b)return;
+ const s=store(b.dataset.s);s.items=s.items.filter(i=>i.id!==b.dataset.d);save();render();toast('Poin dihapus')});
+$('list').addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.closest('.ef,.sf')){editing=stEdit=null;render()}});
+$('list').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='addStore'){const nm=f.querySelector('.nm').value.trim(),lb=f.querySelector('.lb').value.trim();if(!nm)return;
+  const id='s'+(uid++);stores().push({id,name:nm,due:lb,items:[]});save();render();toast(`${nm} ditambahkan`);
+  document.querySelector(`form.add[data-s="${id}"] input`)?.focus();return}
+ if(f.dataset.sf){const nm=f.querySelector('.nm').value.trim();if(nm){const s=store(f.dataset.sf);s.name=nm;s.due=f.querySelector('.lb').value.trim();save()}stEdit=null;render();return}
+ const v=f.querySelector('input').value.trim();
+ if(f.dataset.e){if(v){store(f.dataset.s).items.find(i=>i.id===f.dataset.e).t=v;save();toast('Poin diperbarui')}editing=null;render();return}
+ if(!v)return;
+ store(f.dataset.s).items.push({id:'n'+(uid++),t:v,ck:false});save();render();
+ document.querySelector(`form.add[data-s="${f.dataset.s}"] input`)?.focus()});
+$('bars').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)$('st-'+b.dataset.go).scrollIntoView({behavior:'smooth'})});
+const setF=h=>{hideDone=h;$('fAll').setAttribute('aria-pressed',!h);$('fOpen').setAttribute('aria-pressed',h);render()};
+$('fAll').onclick=()=>setF(false);$('fOpen').onclick=()=>setF(true);
+$('copy').onclick=async()=>{const T=tab(),ss=stores();
+ if(!ss.length){toast(`Belum ada toko di ${T.name}`);return}
+ const txt=`Checklist toko Gorontalo — ${T.full}\n\n`+ss.map(s=>`*${s.name}${s.due?' ('+s.due+')':''}*\n`+(s.items.length?s.items.map(i=>(i.ck?'✅ ':'⬜ ')+i.t).join('\n'):'(checklist menyusul)')).join('\n\n');
+ try{await navigator.clipboard.writeText(txt);toast('Tersalin, tinggal paste di WA')}catch(e){toast('Gagal copy dari browser ini')}};
+let armed=false;
+$('reset').onclick=()=>{const T=tab();
+ if(!armed){armed=true;$('reset').textContent=`Reset ${T.name}? Klik lagi`;setTimeout(()=>{armed=false;$('reset').textContent='Reset'},3000);return}
+ S.tabs[T.id].stores=fresh(T.id);armed=false;$('reset').textContent='Reset';save();render();toast(`Tab ${T.name} dikembalikan ke awal`)};
+load();
+{const t=TABS.find(x=>x.hash===location.hash.slice(1));if(t)S.tab=t.id}
+render();
+}
+</script>
+</body>
+</html>
